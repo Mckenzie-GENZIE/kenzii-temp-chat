@@ -19,7 +19,7 @@ export default function DestroyRoom({ onDestroy }) {
   return (
     <section className="panel">
       <button className="btn btn-danger" onClick={() => setConfirming(true)}>
-        <Trash2 size={16} /> DESTROY ROOM
+        <Trash2 size={16} /> DELETE ROOM
       </button>
       {confirming && (
         <div className="modal">
@@ -39,3 +39,4 @@ export default function DestroyRoom({ onDestroy }) {
     </section>
   )
 }
+

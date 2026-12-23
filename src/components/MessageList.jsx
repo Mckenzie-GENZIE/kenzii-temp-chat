@@ -8,7 +8,7 @@ const dayLabel = (value) => {
   return date.toDateString() === new Date().toDateString() ? 'Today' : date.toLocaleDateString()
 }
 
-export default function MessageList({ messages, userId, typers }) {
+export default function MessageList({ messages, userId, typers, onReply, onJoin }) {
   const box = useRef(null)
   const [away, setAway] = useState(false)
   const [receipts, setReceipts] = useState({})
@@ -52,12 +52,12 @@ export default function MessageList({ messages, userId, typers }) {
         {messages.map((m, i) => (
           <Fragment key={m.id}>
             {(i === 0 || dayLabel(m.created_at) !== dayLabel(messages[i - 1].created_at)) && <div className="notice">{dayLabel(m.created_at)}</div>}
-            {m.content === '__joined__' ? (
+            {m.content?.startsWith('__call__') ? (<button type="button" className="notice" onClick={() => onJoin(m.content.endsWith('video'))}>{m.username} started a {m.content.slice(8)} call. Tap to join</button>) : m.content === '__joined__' ? (
               <div className="notice">
                 {m.user_id === userId ? 'You' : m.username} joined at {new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </div>
             ) : (
-              <MessageBubble message={m} own={m.user_id === userId} status={statusOf(m)} />
+              <MessageBubble message={m} own={m.user_id === userId} status={statusOf(m)} onReply={onReply} />
             )}
           </Fragment>
         ))}
@@ -67,3 +67,4 @@ export default function MessageList({ messages, userId, typers }) {
     </div>
   )
 }
+

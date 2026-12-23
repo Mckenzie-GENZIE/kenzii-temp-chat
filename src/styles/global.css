@@ -43,3 +43,15 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .modal { position: fixed; inset: 0; background: #000b; display: grid; place-items: center; padding: 16px; z-index: 30; }
 .modal .card { margin: 0; }
 @media (max-width: 480px) { .brand span { display: none; } }
+.navbar { position: relative; }
+.menu { position: absolute; right: 12px; top: 60px; z-index: 28; width: 220px; }
+.quick { max-width: 440px; margin: 0 auto; width: 100%; }
+:root.light { --bg: #f4f6fb; --panel: #ffffff; --line: #d5dbea; --text: #111827; --muted: #5b647d; color-scheme: light; }
+.light body { background: var(--bg); }
+.light input, .light select, .light .btn:not(.btn-primary):not(.btn-danger), .light .icon-btn:not(.off):not(.end), .light .popover { background: #ffffff; color: var(--text); }
+.light .chat-main { background: #efeae2; }
+.light .chat-header, .light .message-input, .light .incoming, .light .replying, .light .notice { background: #f0f2f5; }
+.light .msg .bubble { background: #ffffff; }
+.light .msg.own .bubble { background: #d9fdd3; }
+.msg { animation: pop 0.2s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } }

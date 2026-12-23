@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+﻿import { useCallback, useEffect, useRef, useState } from 'react'
 import { createCall } from '../services/webrtcService.js'
 
 export function useVideoCall(roomId, userId, username) {
@@ -51,6 +51,7 @@ export function useVideoCall(roomId, userId, username) {
       setCamOn(video)
       setLocal(media)
       call.current = createCall({ roomId, userId, username, stream: media, onPeers: setPeers })
+      return true
     } catch {
       setError('Could not access the camera or microphone. Check your browser permissions.')
     } finally {

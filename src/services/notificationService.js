@@ -1,4 +1,4 @@
-export async function requestNotifications() {
+﻿export async function requestNotifications() {
   if (!('Notification' in window)) return false
   if (Notification.permission === 'default') await Notification.requestPermission()
   return Notification.permission === 'granted'
@@ -13,6 +13,7 @@ export function notify(title, body) {
   }
 }
 export function beep() {
+  if (localStorage.getItem('muted')) return
   try {
     const audio = new AudioContext()
     const tone = audio.createOscillator()
@@ -25,3 +26,4 @@ export function beep() {
     tone.stop(audio.currentTime + 0.15)
   } catch {}
 }
+

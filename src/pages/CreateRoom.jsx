@@ -48,19 +48,21 @@ export default function CreateRoom() {
       <h2>Create a room</h2>
       <label>Room name<input value={form.name} onChange={set('name')} maxLength={60} required /></label>
       <label>Your username<input value={form.username} onChange={set('username')} maxLength={24} required /></label>
-      <label>
-        Expires after
-        <select value={form.minutes} onChange={set('minutes')}>
-          <option value={15}>15 minutes</option>
-          <option value={60}>1 hour</option>
-          <option value={360}>6 hours</option>
-          <option value={1440}>24 hours</option>
-          <option value={10080}>7 days</option>
-        </select>
-      </label>
+      <p className="muted">Room lasts (5 minutes to 7 days)</p>
+      <div className="row">
+        {[['Days', 1440, 7], ['Hours', 60, 23], ['Minutes', 1, 59]].map(([name, size, max]) => (
+          <label key={name}>{name}
+            <input type="number" min="0" max={max} value={Math.floor(form.minutes / size) % (max + 1 + (size === 1440 ? 100 : 0))} onChange={(e) => {
+              const old = Math.floor(form.minutes / size) % (size === 1440 ? 108 : max + 1)
+              setForm({ ...form, minutes: Number(form.minutes) + (Math.min(max, Math.max(0, Number(e.target.value))) - old) * size })
+            }} />
+          </label>
+        ))}
+      </div>
       <label>Password (optional)<input type="password" value={form.password} onChange={set('password')} maxLength={72} /></label>
       {error && <p className="error">{error}</p>}
       <button className="btn btn-primary" disabled={busy}>{busy ? 'Creating...' : 'Create Room'}</button>
     </form>
   )
 }
+
