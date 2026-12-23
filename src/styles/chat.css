@@ -1,0 +1,57 @@
+﻿.chat-layout { display: grid; grid-template-columns: 1fr 300px; gap: 14px; height: calc(100dvh - 96px); }
+.chat-main { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.chat-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+.chat-title { min-width: 0; }
+.chat-title h2 { font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-title small { color: var(--muted); }
+.chat-actions { display: flex; gap: 6px; }
+.message-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.empty { margin: auto; color: var(--muted); }
+.typing { color: var(--muted); font-style: italic; font-size: 0.85rem; }
+.bubble { align-self: flex-start; max-width: min(80%, 460px); background: #151d42; border-radius: 16px 16px 16px 4px; padding: 10px 14px; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.bubble.own { align-self: flex-end; background: linear-gradient(135deg, var(--blue), var(--purple)); border-radius: 16px 16px 4px 16px; }
+.bubble strong { color: var(--blue); font-size: 0.8rem; }
+.bubble p { white-space: pre-wrap; }
+.bubble img, .bubble video { max-width: 100%; max-height: 320px; border-radius: 10px; }
+.bubble audio { max-width: 100%; }
+.bubble time { font-size: 0.7rem; opacity: 0.7; justify-self: end; }
+.file-link { display: flex; align-items: center; gap: 8px; text-decoration: underline; }
+.message-input { position: relative; display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--line); }
+.message-input > input { flex: 1; min-width: 0; }
+.popover { position: absolute; bottom: 68px; left: 10px; right: 10px; max-width: 360px; background: #111838; border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 8px; z-index: 5; }
+.popover img, .popover video { max-width: 100%; max-height: 220px; }
+.popover audio, .popover progress { width: 100%; }
+.recording { background: var(--danger); animation: pulse 1s infinite alternate; }
+.send { background: var(--blue); }
+.sidebar { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.participants { list-style: none; display: grid; gap: 8px; }
+.participants li { display: flex; align-items: center; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #35d07f; }
+.side-toggle { display: none; }
+@keyframes pulse { to { opacity: 0.55; } }
+@media (max-width: 800px) {
+  .chat-layout { grid-template-columns: 1fr; }
+  .chat-header { flex-wrap: wrap; }
+  .side-toggle { display: inline-flex; }
+  .sidebar { display: none; }
+  .sidebar.open { display: flex; position: fixed; inset: 0; background: var(--bg); padding: 16px; z-index: 20; }
+}
+.chat-main { background: #0b141a; }
+.chat-header, .message-input { background: #202c33; }
+.list-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.message-list { gap: 6px; }
+.msg { display: flex; gap: 8px; align-items: flex-start; }
+.msg.own { justify-content: flex-end; }
+.avatar { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #0b141a; }
+.msg .bubble { background: #202c33; border-radius: 0 10px 10px 10px; padding: 6px 10px; }
+.msg.own .bubble { background: #005c4b; border-radius: 10px 0 10px 10px; }
+.bubble time { display: flex; align-items: center; gap: 6px; }
+.copy { background: none; border: none; color: inherit; cursor: pointer; }
+.notice { align-self: center; background: #182229; color: #8696a0; font-size: 0.78rem; padding: 5px 12px; border-radius: 8px; }
+.send { background: #00a884; }
+.jump { position: absolute; right: 14px; bottom: 10px; border-radius: 50%; }
+.emojis { display: flex; flex-wrap: wrap; }
+.emojis button { font-size: 1.5rem; background: none; border: none; cursor: pointer; }
+.tick { display: inline-flex; opacity: 0.8; }
+.tick.read { color: #53bdeb; opacity: 1; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
